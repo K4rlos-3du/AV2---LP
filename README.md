@@ -119,9 +119,6 @@ flowchart LR
 **Fluxo alternativo:** se não houver veículo cadastrado ou o identificador informado não corresponder a um veículo, o sistema informa o problema e não cria a OS.
 
 ## 7. Produto Mínimo Viável (MVP)
-
-A primeira versão inclui:
-
 - Cadastro, consulta e atualização de clientes.
 - Cadastro e consulta de veículos.
 - Registro, listagem e consulta detalhada de ordens de serviço.
@@ -133,15 +130,6 @@ A primeira versão inclui:
 - Salvamento local dos dados em JSON.
 - Navegação por menus textuais no terminal.
 
-### Fora do MVP
-
-- Controle completo de estoque.
-- Agendamento de serviços.
-- Controle de despesas.
-- Pagamentos parcelados.
-- Login e permissões de usuários.
-- Envio automático de mensagens.
-- Interface gráfica e acesso simultâneo por vários usuários.
 
 ## 8. Modelagem dos dados
 
@@ -153,69 +141,3 @@ O programa utiliza listas separadas de dicionários:
 - `pecas`: lista de peças registrada dentro de cada ordem de serviço.
 
 Os identificadores fazem a ligação entre os registros. Assim, uma OS aponta para um veículo e o veículo aponta para seu cliente. Isso evita repetir todos os dados do cliente dentro de cada ordem.
-
-## 9. Estruturas de Python utilizadas
-
-| Estrutura | Onde aparece no projeto |
-|---|---|
-| `if/elif/else` | Escolha das opções dos menus, validações, seleção de status e situação do pagamento. |
-| `while` | Repetição dos menus até o usuário escolher voltar ou sair; validação de entradas. |
-| `for` | Percorrer clientes, veículos, ordens e peças para listar, localizar e calcular valores. |
-| Subprogramas | Funções para cadastrar, atualizar, consultar, salvar, carregar, calcular e gerar relatórios. |
-| Listas | Armazenamento de clientes, veículos, ordens e peças. |
-| Strings | Nomes, telefones, placas, descrições, opções e mensagens. |
-| Dicionários | Representação dos registros de clientes, veículos, ordens e peças. |
-| Arquivos | `dados_mechmanager.json`, utilizado para persistir os dados entre execuções. |
-
-O laço `while` é utilizado explicitamente para manter os menus em execução e permitir que o usuário realize várias operações antes de sair. O `for` percorre as listas de registros.
-
-## 10. Como executar
-
-**Requisitos:** Python 3 instalado. O projeto utiliza apenas módulos da biblioteca padrão do Python, sem necessidade de instalar pacotes externos.
-
-1. Coloque o arquivo `mechmanager_cli.py` em uma pasta.
-2. Abra o terminal nessa pasta.
-3. Execute:
-
-```bash
-python mechmanager_cli.py
-```
-
-Em alguns ambientes, pode ser necessário utilizar:
-
-```bash
-python3 mechmanager_cli.py
-```
-
-Na primeira execução, o programa começa sem registros. Conforme os dados são cadastrados ou atualizados, eles são salvos no arquivo `dados_mechmanager.json`, criado na mesma pasta do programa. Esse arquivo deve ser mantido junto ao programa para que os dados sejam carregados nas próximas execuções.
-
-## 11. Plano de atividades semanais
-
-| Semana | Atividade |
-|---|---|
-| 1 | Leitura do capítulo, definição do problema e levantamento de demandas hipotéticas. |
-| 2 | Definição dos requisitos funcionais e não funcionais, histórias de usuário e MVP. |
-| 3 | Modelagem dos dados e elaboração dos casos de uso. |
-| 4 | Desenvolvimento dos menus e cadastros de clientes e veículos. |
-| 5 | Desenvolvimento das ordens de serviço e cálculo dos valores. |
-| 6 | Implementação de status, pagamentos, relatórios e persistência em arquivo. |
-| 7 | Testes, correções e preparação da apresentação. |
-
-## 12. Roteiro para apresentação (10 a 15 minutos)
-
-1. **Contexto e demandas (2 min):** explicar o cenário hipotético da oficina e as necessidades consideradas.
-2. **Objetivos (1 min):** apresentar o que o MechManager pretende resolver.
-3. **Requisitos e MVP (3 min):** mostrar os principais requisitos e o que entrou ou ficou fora da primeira versão.
-4. **Demonstração (3 a 4 min):** executar o programa no terminal, cadastrar um cliente, cadastrar um veículo, criar uma OS, alterar status e pagamento e consultar o relatório.
-5. **Estruturas no código (2 a 3 min):** mostrar exemplos de condicionais, laços `while` e `for`, funções, listas, strings, dicionários e arquivos JSON.
-6. **Conclusão (1 min):** explicar o que foi atendido e as limitações da versão.
-
-## 13. Limitações da versão acadêmica
-
-- Os dados são armazenados localmente em JSON; não há banco de dados.
-- O sistema é destinado a um único computador e não possui acesso simultâneo por vários funcionários.
-- O controle de peças não representa estoque: as peças são informadas diretamente na OS.
-- A versão atual permite registrar no máximo uma peça pelo fluxo de cadastro de cada OS.
-- Não há funções para editar ou excluir veículos e ordens de serviço.
-- O relatório de faturamento soma o valor das ordens marcadas como pagas; não é um sistema contábil.
-- O sistema é um protótipo acadêmico e não foi projetado para uso comercial em produção.
